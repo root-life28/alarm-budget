@@ -1,0 +1,1189 @@
+{
+  "dataset": {
+    "benign_train": 17538,
+    "benign_calibration": 5846,
+    "benign_test": 5847
+  },
+  "summary": {
+    "Logistic regression": {
+      "mean_ece_raw": 0.001458183403224985,
+      "mean_ece_isotonic": 0.0010808864696031553,
+      "rules": {
+        "fixed 0.5": {
+          "mean_fp_per_1000": 0.8209338122113905,
+          "max_fp_per_1000": 0.8551393877201984,
+          "mean_detection": 0.9975892007436635,
+          "min_detection": 0.978776529338327,
+          "worst_family": "Transponder"
+        },
+        "budget 1/1000": {
+          "mean_fp_per_1000": 0.36485947209395136,
+          "max_fp_per_1000": 0.513083632632119,
+          "mean_detection": 0.9968079421918714,
+          "min_detection": 0.9754473574698294,
+          "worst_family": "Transponder"
+        },
+        "budget 5/1000": {
+          "mean_fp_per_1000": 3.751211447465937,
+          "max_fp_per_1000": 4.617752693689072,
+          "mean_detection": 0.9991164225490446,
+          "min_detection": 0.9936224489795918,
+          "worst_family": "Reconyc"
+        },
+        "budget 10/1000": {
+          "mean_fp_per_1000": 7.958497235049313,
+          "max_fp_per_1000": 9.235505387378144,
+          "mean_detection": 0.9994122568961001,
+          "min_detection": 0.9942602040816326,
+          "worst_family": "Reconyc"
+        }
+      }
+    },
+    "Random forest": {
+      "mean_ece_raw": 0.000927481572950133,
+      "mean_ece_isotonic": 0.0007191290993571068,
+      "rules": {
+        "fixed 0.5": {
+          "mean_fp_per_1000": 0.0,
+          "max_fp_per_1000": 0.0,
+          "mean_detection": 0.998207863045343,
+          "min_detection": 0.9750312109862672,
+          "worst_family": "Transponder"
+        },
+        "budget 1/1000": {
+          "mean_fp_per_1000": 0.0,
+          "max_fp_per_1000": 0.0,
+          "mean_detection": 0.9983354140657512,
+          "min_detection": 0.9750312109862672,
+          "worst_family": "Transponder"
+        },
+        "budget 5/1000": {
+          "mean_fp_per_1000": 4.651958269197879,
+          "max_fp_per_1000": 5.47289208140927,
+          "mean_detection": 0.9996670828131502,
+          "min_detection": 0.9950062421972534,
+          "worst_family": "Transponder"
+        },
+        "budget 10/1000": {
+          "mean_fp_per_1000": 8.186534405108032,
+          "max_fp_per_1000": 9.406533264922183,
+          "mean_detection": 0.9997780552087668,
+          "min_detection": 0.9966708281315023,
+          "worst_family": "Transponder"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "held_out_family": "180solutions",
+      "model": "Logistic regression",
+      "n_held_out": 1999,
+      "ece_raw": 0.001178581978511872,
+      "ece_isotonic": 0.00028752682821600367,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 0.9994997498749375
+        },
+        "budget 1/1000": {
+          "threshold": 0.9178829963172768,
+          "false_alarms": 3,
+          "fp_per_1000": 0.513083632632119,
+          "fp_per_1000_upper95": 1.3255524444760944,
+          "detection_rate": 0.9979989994997499
+        },
+        "budget 5/1000": {
+          "threshold": 0.03819456303510525,
+          "false_alarms": 20,
+          "fp_per_1000": 3.4205575508807935,
+          "fp_per_1000_upper95": 4.966562616225115,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.028839877354896303,
+          "false_alarms": 46,
+          "fp_per_1000": 7.867282367025824,
+          "fp_per_1000_upper95": 10.048109119965662,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "180solutions",
+      "model": "Random forest",
+      "n_held_out": 1999,
+      "ece_raw": 0.0007487891919449293,
+      "ece_isotonic": 0.00015577647492000162,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.46,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.02,
+          "false_alarms": 22,
+          "fp_per_1000": 3.762613305968873,
+          "fp_per_1000_upper95": 5.368481215122219,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 51,
+          "fp_per_1000": 8.722421754746023,
+          "fp_per_1000_upper95": 11.00188965836094,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Ako",
+      "model": "Logistic regression",
+      "n_held_out": 2000,
+      "ece_raw": 0.0012181152989800452,
+      "ece_isotonic": 0.00048486461176778953,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9406638785222053,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.04631594127887189,
+          "false_alarms": 21,
+          "fp_per_1000": 3.591585428424833,
+          "fp_per_1000_upper95": 5.16787076356958,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.032746710018908984,
+          "false_alarms": 42,
+          "fp_per_1000": 7.183170856849666,
+          "fp_per_1000_upper95": 9.281108070517865,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Ako",
+      "model": "Random forest",
+      "n_held_out": 2000,
+      "ece_raw": 0.00032177902383074983,
+      "ece_isotonic": 5.9388227026341893e-05,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.405,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 29,
+          "fp_per_1000": 4.95980844877715,
+          "fp_per_1000_upper95": 6.756509314856896,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 47,
+          "fp_per_1000": 8.038310244569864,
+          "fp_per_1000_upper95": 10.239283978673653,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "CWS",
+      "model": "Logistic regression",
+      "n_held_out": 1999,
+      "ece_raw": 0.0013056962476438233,
+      "ece_isotonic": 0.00019212137748808757,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9658085398610751,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 0.9984992496248124
+        },
+        "budget 5/1000": {
+          "threshold": 0.055633356863244325,
+          "false_alarms": 19,
+          "fp_per_1000": 3.2495296733367542,
+          "fp_per_1000_upper95": 4.76450585987604,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.040288121825902475,
+          "false_alarms": 47,
+          "fp_per_1000": 8.038310244569864,
+          "fp_per_1000_upper95": 10.239283978673653,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "CWS",
+      "model": "Random forest",
+      "n_held_out": 1999,
+      "ece_raw": 0.0006672189650777595,
+      "ece_isotonic": 0.00022304358908998754,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.435,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.02,
+          "false_alarms": 23,
+          "fp_per_1000": 3.933641183512912,
+          "fp_per_1000_upper95": 5.568439346966447,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 44,
+          "fp_per_1000": 7.525226611937746,
+          "fp_per_1000_upper95": 9.665084107187404,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Conti",
+      "model": "Logistic regression",
+      "n_held_out": 1987,
+      "ece_raw": 0.0011111064373382972,
+      "ece_isotonic": 0.0006545863533651028,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9201236297558237,
+          "false_alarms": 3,
+          "fp_per_1000": 0.513083632632119,
+          "fp_per_1000_upper95": 1.3255524444760944,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.04105821625763538,
+          "false_alarms": 22,
+          "fp_per_1000": 3.762613305968873,
+          "fp_per_1000_upper95": 5.368481215122219,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.029105306348470306,
+          "false_alarms": 45,
+          "fp_per_1000": 7.6962544894817855,
+          "fp_per_1000_upper95": 9.856711590497563,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Conti",
+      "model": "Random forest",
+      "n_held_out": 1987,
+      "ece_raw": 0.0004346438600970256,
+      "ece_isotonic": 6.259696392451888e-05,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.43,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.02,
+          "false_alarms": 24,
+          "fp_per_1000": 4.104669061056952,
+          "fp_per_1000_upper95": 5.767785806469368,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 55,
+          "fp_per_1000": 9.406533264922183,
+          "fp_per_1000_upper95": 11.761427098626944,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Emotet",
+      "model": "Logistic regression",
+      "n_held_out": 1967,
+      "ece_raw": 0.0007666383282319816,
+      "ece_isotonic": 0.000759359964077342,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 4,
+          "fp_per_1000": 0.6841115101761588,
+          "fp_per_1000_upper95": 1.5648171158058177,
+          "detection_rate": 0.99644128113879
+        },
+        "budget 1/1000": {
+          "threshold": 0.9472263476382723,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 0.9949161159125572
+        },
+        "budget 5/1000": {
+          "threshold": 0.03376129361176265,
+          "false_alarms": 22,
+          "fp_per_1000": 3.762613305968873,
+          "fp_per_1000_upper95": 5.368481215122219,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.020468453149940183,
+          "false_alarms": 48,
+          "fp_per_1000": 8.209338122113904,
+          "fp_per_1000_upper95": 10.430243070830455,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Emotet",
+      "model": "Random forest",
+      "n_held_out": 1967,
+      "ece_raw": 0.0003519324289736267,
+      "ece_isotonic": 0.0001428691208529369,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.41,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.02,
+          "false_alarms": 27,
+          "fp_per_1000": 4.617752693689072,
+          "fp_per_1000_upper95": 6.362503829946887,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 47,
+          "fp_per_1000": 8.038310244569864,
+          "fp_per_1000_upper95": 10.239283978673653,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Gator",
+      "model": "Logistic regression",
+      "n_held_out": 1990,
+      "ece_raw": 0.0011833247431106459,
+      "ece_isotonic": 0.0007100638776803962,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9580622383525939,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.05123733787638707,
+          "false_alarms": 20,
+          "fp_per_1000": 3.4205575508807935,
+          "fp_per_1000_upper95": 4.966562616225115,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.03643084815075126,
+          "false_alarms": 47,
+          "fp_per_1000": 8.038310244569864,
+          "fp_per_1000_upper95": 10.239283978673653,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Gator",
+      "model": "Random forest",
+      "n_held_out": 1990,
+      "ece_raw": 0.00035281357662369513,
+      "ece_isotonic": 4.734732338091478e-05,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.39,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 28,
+          "fp_per_1000": 4.788780571233111,
+          "fp_per_1000_upper95": 6.559736440529761,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 49,
+          "fp_per_1000": 8.380365999657943,
+          "fp_per_1000_upper95": 10.62099294882706,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Maze",
+      "model": "Logistic regression",
+      "n_held_out": 1754,
+      "ece_raw": 0.00127811252368062,
+      "ece_isotonic": 0.0006268538286205682,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 0.999429874572406
+        },
+        "budget 1/1000": {
+          "threshold": 0.9401309522091758,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 0.9977194982896237
+        },
+        "budget 5/1000": {
+          "threshold": 0.04048132002073955,
+          "false_alarms": 21,
+          "fp_per_1000": 3.591585428424833,
+          "fp_per_1000_upper95": 5.16787076356958,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.028460184468507413,
+          "false_alarms": 47,
+          "fp_per_1000": 8.038310244569864,
+          "fp_per_1000_upper95": 10.239283978673653,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Maze",
+      "model": "Random forest",
+      "n_held_out": 1754,
+      "ece_raw": 0.00035521641889222255,
+      "ece_isotonic": 4.542311825506492e-05,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.46,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 32,
+          "fp_per_1000": 5.47289208140927,
+          "fp_per_1000_upper95": 7.344289367156375,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 53,
+          "fp_per_1000": 9.064477509834104,
+          "fp_per_1000_upper95": 11.382020373099872,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Pysa",
+      "model": "Logistic regression",
+      "n_held_out": 1657,
+      "ece_raw": 0.0011960208892803333,
+      "ece_isotonic": 0.0008290512700701196,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9362569425697898,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.04124385828600696,
+          "false_alarms": 23,
+          "fp_per_1000": 3.933641183512912,
+          "fp_per_1000_upper95": 5.568439346966447,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.028522914026303848,
+          "false_alarms": 47,
+          "fp_per_1000": 8.038310244569864,
+          "fp_per_1000_upper95": 10.239283978673653,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Pysa",
+      "model": "Random forest",
+      "n_held_out": 1657,
+      "ece_raw": 0.0004304371002132154,
+      "ece_isotonic": 7.218372423597224e-05,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.395,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.02,
+          "false_alarms": 21,
+          "fp_per_1000": 3.591585428424833,
+          "fp_per_1000_upper95": 5.16787076356958,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.01,
+          "false_alarms": 42,
+          "fp_per_1000": 7.183170856849666,
+          "fp_per_1000_upper95": 9.281108070517865,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Reconyc",
+      "model": "Logistic regression",
+      "n_held_out": 1568,
+      "ece_raw": 0.001761208690229978,
+      "ece_isotonic": 0.0018147723423345122,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 0.9929846938775511
+        },
+        "budget 1/1000": {
+          "threshold": 0.749284239429654,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 0.9929846938775511
+        },
+        "budget 5/1000": {
+          "threshold": 0.04793227686839653,
+          "false_alarms": 22,
+          "fp_per_1000": 3.762613305968873,
+          "fp_per_1000_upper95": 5.368481215122219,
+          "detection_rate": 0.9936224489795918
+        },
+        "budget 10/1000": {
+          "threshold": 0.01626142124448219,
+          "false_alarms": 54,
+          "fp_per_1000": 9.235505387378144,
+          "fp_per_1000_upper95": 11.57181176048179,
+          "detection_rate": 0.9942602040816326
+        }
+      }
+    },
+    {
+      "held_out_family": "Reconyc",
+      "model": "Random forest",
+      "n_held_out": 1568,
+      "ece_raw": 0.0016014834794336023,
+      "ece_isotonic": 0.002306296760106624,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 0.9980867346938775
+        },
+        "budget 1/1000": {
+          "threshold": 0.4,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 24,
+          "fp_per_1000": 4.104669061056952,
+          "fp_per_1000_upper95": 5.767785806469368,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 51,
+          "fp_per_1000": 8.722421754746023,
+          "fp_per_1000_upper95": 11.00188965836094,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Refroso",
+      "model": "Logistic regression",
+      "n_held_out": 1996,
+      "ece_raw": 0.001142955019148088,
+      "ece_isotonic": 0.00046122777350653615,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9515887652174958,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.04274219144577268,
+          "false_alarms": 21,
+          "fp_per_1000": 3.591585428424833,
+          "fp_per_1000_upper95": 5.16787076356958,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.03141511027777666,
+          "false_alarms": 45,
+          "fp_per_1000": 7.6962544894817855,
+          "fp_per_1000_upper95": 9.856711590497563,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Refroso",
+      "model": "Random forest",
+      "n_held_out": 1996,
+      "ece_raw": 0.0002868800204003573,
+      "ece_isotonic": 2.5000437507674414e-06,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.435,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 30,
+          "fp_per_1000": 5.13083632632119,
+          "fp_per_1000_upper95": 6.952845340076764,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 45,
+          "fp_per_1000": 7.6962544894817855,
+          "fp_per_1000_upper95": 9.856711590497563,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Scar",
+      "model": "Logistic regression",
+      "n_held_out": 1999,
+      "ece_raw": 0.0011036864643901047,
+      "ece_isotonic": 0.0003518627211554654,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9383268457837727,
+          "false_alarms": 3,
+          "fp_per_1000": 0.513083632632119,
+          "fp_per_1000_upper95": 1.3255524444760944,
+          "detection_rate": 0.9994997498749375
+        },
+        "budget 5/1000": {
+          "threshold": 0.043535994657804056,
+          "false_alarms": 27,
+          "fp_per_1000": 4.617752693689072,
+          "fp_per_1000_upper95": 6.362503829946887,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.03550933005036469,
+          "false_alarms": 42,
+          "fp_per_1000": 7.183170856849666,
+          "fp_per_1000_upper95": 9.281108070517865,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Scar",
+      "model": "Random forest",
+      "n_held_out": 1999,
+      "ece_raw": 0.0004900586286005545,
+      "ece_isotonic": 4.753348982853146e-05,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.4,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 30,
+          "fp_per_1000": 5.13083632632119,
+          "fp_per_1000_upper95": 6.952845340076764,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 45,
+          "fp_per_1000": 7.6962544894817855,
+          "fp_per_1000_upper95": 9.856711590497563,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Shade",
+      "model": "Logistic regression",
+      "n_held_out": 2125,
+      "ece_raw": 0.0007122743644752052,
+      "ece_isotonic": 0.001051693624025144,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 4,
+          "fp_per_1000": 0.6841115101761588,
+          "fp_per_1000_upper95": 1.5648171158058177,
+          "detection_rate": 0.9967058823529412
+        },
+        "budget 1/1000": {
+          "threshold": 0.9548151213062412,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 0.995764705882353
+        },
+        "budget 5/1000": {
+          "threshold": 0.05135988454913262,
+          "false_alarms": 20,
+          "fp_per_1000": 3.4205575508807935,
+          "fp_per_1000_upper95": 4.966562616225115,
+          "detection_rate": 0.9981176470588236
+        },
+        "budget 10/1000": {
+          "threshold": 0.035655215717524134,
+          "false_alarms": 48,
+          "fp_per_1000": 8.209338122113904,
+          "fp_per_1000_upper95": 10.430243070830455,
+          "detection_rate": 0.9985882352941177
+        }
+      }
+    },
+    {
+      "held_out_family": "Shade",
+      "model": "Random forest",
+      "n_held_out": 2125,
+      "ece_raw": 0.00040265930757644997,
+      "ece_isotonic": 0.00012543903662819706,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.415,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 31,
+          "fp_per_1000": 5.30186420386523,
+          "fp_per_1000_upper95": 7.14876555802747,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 43,
+          "fp_per_1000": 7.354198734393707,
+          "fp_per_1000_upper95": 9.473218978288923,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "TIBS",
+      "model": "Logistic regression",
+      "n_held_out": 1406,
+      "ece_raw": 0.001068606403331068,
+      "ece_isotonic": 0.0007557587393321897,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9350435442099707,
+          "false_alarms": 3,
+          "fp_per_1000": 0.513083632632119,
+          "fp_per_1000_upper95": 1.3255524444760944,
+          "detection_rate": 0.9992887624466572
+        },
+        "budget 5/1000": {
+          "threshold": 0.03552965670132458,
+          "false_alarms": 22,
+          "fp_per_1000": 3.762613305968873,
+          "fp_per_1000_upper95": 5.368481215122219,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.02911044333711842,
+          "false_alarms": 46,
+          "fp_per_1000": 7.867282367025824,
+          "fp_per_1000_upper95": 10.048109119965662,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "TIBS",
+      "model": "Random forest",
+      "n_held_out": 1406,
+      "ece_raw": 0.0007665793464773361,
+      "ece_isotonic": 0.00015143535857405318,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.435,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.015,
+          "false_alarms": 29,
+          "fp_per_1000": 4.95980844877715,
+          "fp_per_1000_upper95": 6.756509314856896,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 48,
+          "fp_per_1000": 8.209338122113904,
+          "fp_per_1000_upper95": 10.430243070830455,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Transponder",
+      "model": "Logistic regression",
+      "n_held_out": 2403,
+      "ece_raw": 0.005607287575556378,
+      "ece_isotonic": 0.006604836825736612,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 4,
+          "fp_per_1000": 0.6841115101761588,
+          "fp_per_1000_upper95": 1.5648171158058177,
+          "detection_rate": 0.978776529338327
+        },
+        "budget 1/1000": {
+          "threshold": 0.9261775107782376,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 0.9754473574698294
+        },
+        "budget 5/1000": {
+          "threshold": 0.016599896099237878,
+          "false_alarms": 25,
+          "fp_per_1000": 4.2756969386009915,
+          "fp_per_1000_upper95": 5.966557174975962,
+          "detection_rate": 0.9950062421972534
+        },
+        "budget 10/1000": {
+          "threshold": 0.00690675546006262,
+          "false_alarms": 54,
+          "fp_per_1000": 9.235505387378144,
+          "fp_per_1000_upper95": 11.57181176048179,
+          "detection_rate": 0.9983354140657511
+        }
+      }
+    },
+    {
+      "held_out_family": "Transponder",
+      "model": "Random forest",
+      "n_held_out": 2403,
+      "ece_raw": 0.006407878787878736,
+      "ece_isotonic": 0.007328771586836117,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 0.9750312109862672
+        },
+        "budget 1/1000": {
+          "threshold": 0.385,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 0.9750312109862672
+        },
+        "budget 5/1000": {
+          "threshold": 0.005,
+          "false_alarms": 32,
+          "fp_per_1000": 5.47289208140927,
+          "fp_per_1000_upper95": 7.344289367156375,
+          "detection_rate": 0.9950062421972534
+        },
+        "budget 10/1000": {
+          "threshold": 0.0,
+          "false_alarms": 46,
+          "fp_per_1000": 7.867282367025824,
+          "fp_per_1000_upper95": 10.048109119965662,
+          "detection_rate": 0.9966708281315023
+        }
+      }
+    },
+    {
+      "held_out_family": "Zeus",
+      "model": "Logistic regression",
+      "n_held_out": 1946,
+      "ece_raw": 0.0012391360844663316,
+      "ece_isotonic": 0.0006287169066714613,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 5,
+          "fp_per_1000": 0.8551393877201984,
+          "fp_per_1000_upper95": 1.7971744921580062,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.9693275276825893,
+          "false_alarms": 2,
+          "fp_per_1000": 0.3420557550880794,
+          "fp_per_1000_upper95": 1.0763607422398043,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.05175747349335086,
+          "false_alarms": 24,
+          "fp_per_1000": 4.104669061056952,
+          "fp_per_1000_upper95": 5.767785806469368,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.04579153916636472,
+          "false_alarms": 40,
+          "fp_per_1000": 6.841115101761587,
+          "fp_per_1000_upper95": 8.896113955458414,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    {
+      "held_out_family": "Zeus",
+      "model": "Random forest",
+      "n_held_out": 1946,
+      "ece_raw": 0.0002938534582317365,
+      "ece_isotonic": 1.6331672946575095e-05,
+      "rules": {
+        "fixed 0.5": {
+          "threshold": 0.5,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 1/1000": {
+          "threshold": 0.46,
+          "false_alarms": 0,
+          "fp_per_1000": 0.0,
+          "fp_per_1000_upper95": 0.5122225016756956,
+          "detection_rate": 1.0
+        },
+        "budget 5/1000": {
+          "threshold": 0.02,
+          "false_alarms": 26,
+          "fp_per_1000": 4.446724816145032,
+          "fp_per_1000_upper95": 6.164786515658086,
+          "detection_rate": 1.0
+        },
+        "budget 10/1000": {
+          "threshold": 0.005,
+          "false_alarms": 52,
+          "fp_per_1000": 8.893449632290064,
+          "fp_per_1000_upper95": 11.192048046537204,
+          "detection_rate": 1.0
+        }
+      }
+    }
+  ]
+}
